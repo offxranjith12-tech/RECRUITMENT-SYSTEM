@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - JobPortal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 80px auto 2rem;
+            padding: 0 2rem;
+        }
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-card i {
+            font-size: 2rem;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+        .stat-card h3 {
+            font-size: 2rem;
+            margin: 0.5rem 0;
+        }
+        .applications-table {
+            background: white;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+        .applications-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .applications-table th,
+        .applications-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .applications-table th {
+            background: #f8f9fa;
+        }
+        .status-pending { background: #fef3c7; color: #92400e; padding: 0.25rem 0.5rem; border-radius: 5px; }
+        .status-reviewed { background: #dbeafe; color: #1e40af; padding: 0.25rem 0.5rem; border-radius: 5px; }
+        .status-shortlisted { background: #d1fae5; color: #065f46; padding: 0.25rem 0.5rem; border-radius: 5px; }
+        .status-hired { background: #dcfce7; color: #166534; padding: 0.25rem 0.5rem; border-radius: 5px; }
+        .status-rejected { background: #fee2e2; color: #991b1b; padding: 0.25rem 0.5rem; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-briefcase"></i>
+                <span>JobPortal</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>My Dashboard</h1>
+            <p>Welcome back, <span id="userName"></span>!</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-file-alt"></i>
+                <h3 id="totalApplications">0</h3>
+                <p>Total Applications</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <h3 id="pendingApplications">0</h3>
+                <p>Pending Applications</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <h3 id="shortlistedApplications">0</h3>
+                <p>Shortlisted</p>
+            </div>
+        </div>
+
+        <div class="applications-table">
+            <h2>My Applications</h2>
+            <table>
+                <thead>
+                    <tr><th>Job Title</th><th>Company</th><th>Applied On</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="applicationsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

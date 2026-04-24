@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPortal - Find Your Dream Job</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-briefcase"></i>
+                <span>JobPortal</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#jobs">Jobs</a>
+                <a href="#" id="loginBtn">Login</a>
+                <a href="#" id="registerBtn">Register</a>
+                <a href="/dashboard" id="dashboardLink" style="display:none;">Dashboard</a>
+                <a href="#" id="logoutBtn" style="display:none;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your Dream Job</h1>
+            <p>Discover thousands of job opportunities with top companies</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Job title, company, or keyword">
+                <button id="searchBtn">Search Jobs</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="jobs" class="jobs-section">
+        <div class="container">
+            <h2>Latest Job Openings</h2>
+            <div class="filters">
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Internship">Internship</option>
+                </select>
+                <select id="locationFilter">
+                    <option value="">All Locations</option>
+                    <option value="New York">New York</option>
+                    <option value="San Francisco">San Francisco</option>
+                    <option value="London">London</option>
+                    <option value="Remote">Remote</option>
+                    <option value="India">India</option>
+                </select>
+            </div>
+            <div id="jobsList" class="jobs-grid">
+                <div class="loading">Loading jobs...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email Address" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Account</h2>
+            <form id="registerForm">
+                <input type="text" id="regName" placeholder="Full Name" required>
+                <input type="email" id="regEmail" placeholder="Email Address" required>
+                <input type="password" id="regPassword" placeholder="Password (min 6 characters)" required>
+                <select id="regRole">
+                    <option value="candidate">Job Seeker</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Apply Modal -->
+    <div id="applyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Apply for Job</h2>
+            <form id="applyForm" enctype="multipart/form-data">
+                <input type="hidden" id="jobId">
+                <input type="text" id="applicantName" placeholder="Full Name" required>
+                <input type="email" id="applicantEmail" placeholder="Email Address" required>
+                <input type="tel" id="applicantPhone" placeholder="Phone Number" required>
+                <input type="text" id="applicantExperience" placeholder="Years of Experience" required>
+                <textarea id="coverLetter" placeholder="Cover Letter" rows="4" required></textarea>
+                <input type="file" id="resume" accept=".pdf,.doc,.docx" required>
+                <small>Accepted formats: PDF, DOC, DOCX (Max 5MB)</small>
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

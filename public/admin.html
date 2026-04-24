@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - JobPortal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 80px auto 2rem;
+            padding: 0 2rem;
+        }
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .job-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 800px;
+        }
+        .job-form input,
+        .job-form select,
+        .job-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .job-form button {
+            background: #2563eb;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .data-table {
+            background: white;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .status-active { background: #d1fae5; color: #065f46; }
+        .status-closed { background: #fee2e2; color: #991b1b; }
+        .action-btn {
+            padding: 0.25rem 0.5rem;
+            margin: 0 0.25rem;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .edit-btn { background: #10b981; color: white; }
+        .delete-btn { background: #ef4444; color: white; }
+        .view-btn { background: #3b82f6; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-briefcase"></i>
+                <span>JobPortal Admin</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Admin Dashboard</h1>
+            <p>Manage jobs, applications, and candidates</p>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="jobs">Manage Jobs</button>
+            <button class="tab-btn" data-tab="applications">All Applications</button>
+            <button class="tab-btn" data-tab="post-job">Post New Job</button>
+        </div>
+
+        <div id="jobs" class="tab-content active">
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr><th>Title</th><th>Company</th><th>Location</th><th>Type</th><th>Applications</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="jobsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="applications" class="tab-content">
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr><th>Job Title</th><th>Applicant</th><th>Email</th><th>Experience</th><th>Status</th><th>Resume</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="applicationsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="post-job" class="tab-content">
+            <div class="job-form">
+                <h2>Post New Job</h2>
+                <form id="postJobForm">
+                    <input type="text" id="jobTitle" placeholder="Job Title" required>
+                    <input type="text" id="company" placeholder="Company Name" required>
+                    <input type="text" id="location" placeholder="Location" required>
+                    <select id="jobType" required>
+                        <option value="">Job Type</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                    <input type="text" id="experience" placeholder="Experience Required (e.g., 2-3 years)" required>
+                    <input type="text" id="salary" placeholder="Salary Range (e.g., $50,000 - $70,000)" required>
+                    <textarea id="description" placeholder="Job Description" rows="4" required></textarea>
+                    <textarea id="requirements" placeholder="Requirements (one per line)" rows="4" required></textarea>
+                    <button type="submit">Post Job</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
