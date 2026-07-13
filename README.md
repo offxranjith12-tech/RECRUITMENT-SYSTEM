@@ -26,3 +26,21 @@ A complete web-based recruitment system built with Node.js, Express, MongoDB, HT
 ```bash
 git clone <repository-url>
 cd recruitment-system
+
+## running command 
+
+- npm install 
+- start mongodb 
+- npm start 
+
+After running a cmd we see like this 
+
+> recruitment-system@1.0.0 start
+> node server.js
+
+ Server running on port 5000
+ Frontend: http://localhost:5000
+ API: http://localhost:5000/api
+ MongoDB Connected Successfully
+ Database: recruitment_system
+
